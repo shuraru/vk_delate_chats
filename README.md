@@ -1,42 +1,41 @@
-# VK Cleaner Bot
+# Чистильщик чатов ВК (Telegram-бот)
 
-Telegram-bot dlya massovogo udaleniya starykh chatov VKontakte.
+Бот через VK API находит чаты, где последнее сообщение старше N дней,
+и удаляет их (messages.deleteConversation).
 
-## Nastroyka .env
+## Файлы
 
-Otkroy fayl `.env` i zapołni dve stroki:
+- main.py — код бота
+- requirements.txt — зависимости
+- .env — настройки (BOT_TOKEN, VK_APP_ID)
+- .env.example — шаблон настроек
 
-```
-BOT_TOKEN=tok_bota_ot_BotFather
-VK_APP_ID=ID_standalone_prilozheniya_VK
-```
+## Запуск
 
-`VK_APP_ID` mozhno ostavit pustym i privyazat prilozheniye komandoy `/app <ID>` vntri bota.
+1. У @BotFather создай бота и скопируй токен в .env: BOT_TOKEN=...
+2. `pip install -r requirements.txt`
+3. `python main.py`
 
-Esli hosting ne podderzhivayet .env (ili perebivayet yego), te zhe znacheniya mozhno ukazat v peremennykh okruzheniya v paneli hostingu.
+## Как получить VK-токен
 
-## Tok VK
+Вариант 1 (в боте): команда /get, если привязано приложение (/app <ID>).
+Вариант 2: vkhost.github.io — приложение Kate Mobile (ID 2685278),
+права Messages + Offline. Скопируй access_token и пришли боту сообщением
+(можно всю ссылку — токен бот вытащит сам).
 
-1. Sozday Standalone-prilozheniye: vk.com/apps?act=manage -> Sozdat -> Standalone.
-2. V bote: /app <ID prilozheniya> (esli ne ukazan v .env).
-3. /get -> otkroy ssylku -> razreshi dostup -> skopiruy access_token iz adresnoy stroki.
-4. Prishli token soobshcheniyem.
+## Команды
 
-## Zapusk lokalno
+- /start, /help — справка
+- /get — ссылка на токен
+- /app <ID> — привязать приложение
+- /token <токен> — сохранить токен (или просто прислать токен сообщением)
+- /logout — забыть токен
+- /old <дней> — показать старые чаты
+- /clean <дней> — удалить (с подтверждением /clean <дней> yes)
+- /stop — отменить подтверждение
 
-```
-pip install -r requirements.txt
-python main.py
-```
+## Важно
 
-## Zapusk na BOT HOST
-
-1. Zaley arkhiv, tip proyekta - Python, tochka vhoda - `main.py`.
-2. V peremennykh okruzheniya (ili v .env v arkhive) ukazhi BOT_TOKEN i VK_APP_ID.
-3. Zapusti i pishet botu /start.
-
-## Vazhno
-
-- /clean udalayet vsyu istoriyu chatov, vklyuchaya gruppovyye - snachala smotri spisok cherez /old.
-- Token - klyuch ot lichnykh soobshcheniy; khranitsya v data.json s privyazkoy k Telegram-ID.
-- Posle uborki luchshe /logout.
+- Удаление необратимо: сносится вся переписка в старых чатах.
+- Токен хранится в data.json на сервере хостинга — это ключ к личным сообщениям.
+- ВК ограничивает частоту запросов, в коде стоят паузы — не убирай их.
